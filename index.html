@@ -202,6 +202,7 @@
   .fk-c{padding:14px 16px}
   .pre-c textarea{width:100%;min-height:64px;margin-top:8px;border:1px solid var(--line,#e5e0d5);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical;background:#fffdf8}
   .ln-c .ln-in{width:100%;margin-top:8px;border:1px solid var(--line,#e5e0d5);border-radius:12px;padding:12px;font:inherit;font-size:15px;background:#fffdf8;box-sizing:border-box}
+  .ln-names{margin-top:12px;display:flex;flex-direction:column;gap:6px}.ln-chips{display:flex;flex-wrap:wrap;gap:6px}.ln-chip{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;background:#f4efe1;color:#1a1a1a;border:1px solid #e3d6b0}.ln-chip.add{background:#e8f1ff;border-color:#bcd3f5;color:#1d3f7a}.meta.who{font-weight:600}
   .pre-c .btn{margin-top:8px}.pre-l{margin-top:10px;display:flex;flex-direction:column;gap:6px}.pre-i{display:flex;align-items:center;gap:8px;font-size:13px}.pre-i code{flex:1;overflow:hidden;text-overflow:ellipsis}
   .fk-h{display:flex;align-items:center;gap:10px;margin-bottom:4px}
   .fk-h span{font-size:20px}
@@ -889,6 +890,7 @@ function parcelCard(p, quiet) {                  // quiet = รอบนี้�
         <div class="trk"><span>${esc(p.tracking)}</span><button class="copy" data-copy="${esc(p.tracking)}" aria-label="copy">${I.copy}</button></div>
         ${quiet ? '' : `<span class="chip ${c}">${esc(statusText(p.status))}</span>`}
       </div>
+      ${p.who && me && me.names && me.names.length > 1 ? `<div class="meta who">👤 ${esc(p.who)}</div>` : ''}
       ${when ? `<div class="meta">${I.calS}${t('received')} ${esc(when)}</div>` : ''}
       ${p.note ? `<div class="meta">${t('note')}: ${esc(p.note)}</div>` : ''}
       ${p.imageCount ? `<button class="pics" data-img>${I.img}${t('pics', p.imageCount)}</button>` : ''}
@@ -925,7 +927,7 @@ function lnCard() {
     <div class="fk-h"><span>🔗</span><b>${t('lnT')}<small>${t('lnSub')}</small></b></div>
     <input id="lnIn" class="ln-in" placeholder="${esc(t('lnPh'))}" autocapitalize="words" autocomplete="off">
     <button class="btn" id="lnGo">${t('lnBtn')}</button>
-    ${ns.length ? `<div class="pre-l"><small class="muted">${t('lnNames')}: ${ns.map(esc).join(' · ')}</small></div>` : ''}
+    ${ns.length ? `<div class="ln-names"><small class="muted">${t('lnNames')}</small><div class="ln-chips">${ns.map((n, i) => `<span class="ln-chip${i ? ' add' : ''}">${i ? '🔗' : '⭐'} ${esc(n)}</span>`).join('')}</div></div>` : ''}
   </div>`;
 }
 function fkCard() {
