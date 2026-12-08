@@ -203,7 +203,7 @@
   .pre-c textarea{width:100%;min-height:64px;margin-top:8px;border:1px solid var(--line,#e5e0d5);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical;background:#fffdf8}
   .ln-c .ln-in{width:100%;margin-top:8px;border:1px solid var(--line,#e5e0d5);border-radius:12px;padding:12px;font:inherit;font-size:15px;background:#fffdf8;box-sizing:border-box}
   .ln-names{margin-top:12px;display:flex;flex-direction:column;gap:6px}.ln-chips{display:flex;flex-wrap:wrap;gap:6px}.ln-chip{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;background:#f4efe1;color:#1a1a1a;border:1px solid #e3d6b0}.ln-chip.add{background:#e8f1ff;border-color:#bcd3f5;color:#1d3f7a}.meta.who{font-weight:600}
-  .pre-c .btn{margin-top:8px}.pre-l{margin-top:10px;display:flex;flex-direction:column;gap:6px}.pre-i{display:flex;align-items:center;gap:8px;font-size:13px}.pre-i code{flex:1;overflow:hidden;text-overflow:ellipsis}
+  .pre-c .btn{margin-top:8px}.pre-l{margin-top:10px;display:flex;flex-direction:column;gap:6px}.pre-i{display:flex;align-items:center;gap:8px;font-size:13px}.pre-i code{flex:1;overflow:hidden;text-overflow:ellipsis}.pre-x{border:0;background:none;color:#b3261e;font-size:15px;padding:2px 6px;cursor:pointer;line-height:1}
   .fk-h{display:flex;align-items:center;gap:10px;margin-bottom:4px}
   .fk-h span{font-size:20px}
   .fk-h b{font-size:15px;font-weight:700}
@@ -346,7 +346,7 @@ const T = {
     scT: 'รูปตาชั่ง', scN: n => `${n} รูป`, scView: 'ดูรูป ›', scKg: k => `⚖️ น้ำหนักจริง ${k} kg`, scHint: 'รูปจากโกดังไทย · กดรูปเพื่อดูขนาดเต็ม',
     abSendTo: 'รอบนี้ส่งที่', abLocked: 'เริ่มจัดส่งแล้ว เปลี่ยนไม่ได้', abPickT: r => `เลือกที่อยู่ส่ง · ${r}`, abPicked: n => `รอบนี้จะส่งไปที่ ${n}`,
     lnT: 'มีพัสดุชื่ออื่น?', lnSub: 'พิมพ์ชื่อรหัสอื่นของคุณ ระบบจะรวมให้เห็นในหน้านี้ และใช้ที่อยู่เดียวกัน', lnPh: 'เช่น Travis SEA ชื่อของคุณ', lnBtn: 'เพิ่มชื่อนี้เข้าบัญชีของฉัน', lnNames: 'ชื่อในบัญชี', lnOk: n => `✅ เพิ่มชื่อ "${n}" แล้ว`, lnAlready: n => `ชื่อ "${n}" อยู่ในบัญชีของคุณแล้ว`, lnWait: '⏳ กล่องนี้ยังไม่ถึงโกดัง ระบบจะรวมให้เองเมื่อของถึง', lnTaken: '⚠️ ชื่อนี้ผูกกับบัญชีอื่นอยู่ กรุณาติดต่อแอดมิน', lnBad: 'กรุณาพิมพ์ชื่อให้ถูกต้อง',
-    preT: 'แจ้งเลขพัสดุที่สั่งแล้ว', preSub: 'วางเลข Tracking จากร้าน (หลายเลขได้) ไม่ต้องส่งให้แอดมิน · ส่งแอดมินแค่ Invoice', prePh: 'วางเลข Tracking ที่นี่ (1 บรรทัดต่อ 1 เลข)', preBtn: 'บันทึกเลขพัสดุ', preWait: '⏳ รอถึงโกดัง', preChk: '🔎 แอดมินกำลังตรวจสอบ', preListT: n => `รอถึงโกดัง ${n} ชิ้น`, preDone: (a, d) => a ? `บันทึก ${a} เลขแล้ว ✓` + (d ? ` (ซ้ำ ${d})` : '') : 'เลขนี้แจ้งไว้แล้ว',
+    preT: 'แจ้งเลขพัสดุที่สั่งแล้ว', preSub: 'วางเลข Tracking จากร้าน (หลายเลขได้) ไม่ต้องส่งให้แอดมิน · ส่งแอดมินแค่ Invoice', prePh: 'วางเลข Tracking ที่นี่ (1 บรรทัดต่อ 1 เลข)', preBtn: 'บันทึกเลขพัสดุ', preWait: '⏳ รอถึงโกดัง', preChk: '🔎 แอดมินกำลังตรวจสอบ', preListT: n => `รอถึงโกดัง ${n} ชิ้น`, preDone: (a, d) => a ? `บันทึก ${a} เลขแล้ว ✓` + (d ? ` (ซ้ำ ${d})` : '') : 'เลขนี้แจ้งไว้แล้ว', preDel: 'ลบเลขนี้', preDelQ: n => `ลบเลข ${n} ออกใช่ไหม? (ใช้เมื่อใส่เลขผิด)`, preDelDone: 'ลบเลขแล้ว ✓',
     newQ: '🆕 ลูกค้าใหม่ ของยังไม่ถึงโกดัง?', fTrk: 'เลขแทรกกิ้งพัสดุชิ้นแรก', fTrkPh: 'เลขแทรกกิ้งจากร้านที่สั่ง', trkHint: 'ระบบจะเปิดหน้านี้ให้อัตโนมัติเมื่อพัสดุชิ้นนี้ถึงโกดังอเมริกา (ชื่อบนกล่องต้องตรงกับชื่อที่กรอก)',
     waitTitle: 'ลงทะเบียนแล้ว · รอพัสดุชิ้นแรกถึงโกดัง', waitSub: t => `เมื่อพัสดุ ${t} ถึงโกดังอเมริกา ระบบจะเปิดหน้าติดตามพัสดุให้อัตโนมัติ (ภายใน 1–2 วันทำการหลังของถึง)`,
     pendTitle: 'ส่งคำขอแล้ว', pendSub: 'แอดมินกำลังตรวจสอบบัญชีของคุณ เมื่อยืนยันแล้วเปิดหน้านี้อีกครั้งจะเห็นพัสดุทั้งหมด',
@@ -415,7 +415,7 @@ const T = {
     scT: 'Scale photos', scN: n => `${n} photo${n > 1 ? 's' : ''}`, scView: 'View ›', scKg: k => `⚖️ Actual weight ${k} kg`, scHint: 'Taken at our Thailand warehouse · tap to enlarge',
     abSendTo: 'Ship this round to', abLocked: 'Already shipping — can\'t change', abPickT: r => `Choose address · ${r}`, abPicked: n => `This round will ship to ${n}`,
     lnT: 'Parcels under another name?', lnSub: 'Type your other customer name — we will show it here and use the same address', lnPh: 'e.g. Travis SEA your name', lnBtn: 'Add this name to my account', lnNames: 'Names on this account', lnOk: n => `✅ Added "${n}"`, lnAlready: n => `"${n}" is already on your account`, lnWait: '⏳ This box has not reached the warehouse yet — we will link it automatically when it arrives', lnTaken: '⚠️ This name is linked to another account — please contact admin', lnBad: 'Please enter a valid name',
-    preT: 'Add tracking numbers', preSub: 'Paste the store tracking numbers here (several OK) — no need to send them to admin · just send the invoice', prePh: 'Paste tracking numbers (one per line)', preBtn: 'Save tracking', preWait: '⏳ Not yet at warehouse', preChk: '🔎 Admin checking', preListT: n => `${n} waiting for the warehouse`, preDone: (a, d) => a ? `Saved ${a} number${a > 1 ? 's' : ''} ✓` + (d ? ` (${d} already added)` : '') : 'Already added',
+    preT: 'Add tracking numbers', preSub: 'Paste the store tracking numbers here (several OK) — no need to send them to admin · just send the invoice', prePh: 'Paste tracking numbers (one per line)', preBtn: 'Save tracking', preWait: '⏳ Not yet at warehouse', preChk: '🔎 Admin checking', preListT: n => `${n} waiting for the warehouse`, preDone: (a, d) => a ? `Saved ${a} number${a > 1 ? 's' : ''} ✓` + (d ? ` (${d} already added)` : '') : 'Already added', preDel: 'Remove this number', preDelQ: n => `Remove ${n}? (use this if you entered it by mistake)`, preDelDone: 'Removed ✓',
     newQ: '🆕 New customer — nothing at the warehouse yet?', fTrk: 'Tracking number of your first parcel', fTrkPh: 'Tracking number from the store', trkHint: 'Your dashboard opens automatically once this parcel reaches our US warehouse (the name on the box must match the name above)',
     waitTitle: 'Registered · waiting for your first parcel', waitSub: t => `Once parcel ${t} reaches our US warehouse, your tracking page opens automatically (within 1–2 business days of arrival)`,
     pendTitle: 'Request sent', pendSub: 'Our admin is verifying your account. Reopen this page once confirmed',
@@ -917,7 +917,7 @@ function preCard() {
     <div class="fk-h"><span>📦</span><b>${t('preT')}<small>${t('preSub')}</small></b></div>
     <textarea id="preIn" placeholder="${esc(t('prePh'))}" autocapitalize="characters" autocomplete="off"></textarea>
     <button class="btn" id="preGo">${t('preBtn')}</button>
-    ${L.length ? `<div class="pre-l"><small class="muted">${t('preListT', L.length)}</small>${L.map(x => `<div class="pre-i"><code>${esc(x.t)}</code><span class="chip ${x.chk ? 'unpaid' : 'wait'}">${x.chk ? t('preChk') : t('preWait')}</span></div>`).join('')}</div>` : ''}
+    ${L.length ? `<div class="pre-l"><small class="muted">${t('preListT', L.length)}</small>${L.map(x => `<div class="pre-i"><code>${esc(x.t)}</code><span class="chip ${x.chk ? 'unpaid' : 'wait'}">${x.chk ? t('preChk') : t('preWait')}</span><button class="pre-x" data-pre-del="${esc(x.t)}" aria-label="${esc(t('preDel'))}" title="${esc(t('preDel'))}">✕</button></div>`).join('')}</div>` : ''}
   </div>`;
 }
 // 🔗 เพิ่มชื่อรหัสอื่นของฉัน (เช่น ส่งแอร์ชื่อหนึ่ง ส่งเรืออีกชื่อ) · ยืนยันด้วยเลขพัสดุ 1 เลข
@@ -1000,6 +1000,12 @@ function bindLinked() {
     try { const r = await api('pre', { text: txt, lineName }); pre = r.pre || pre; render(); toast(t('preDone', r.added, r.dup)); }
     catch (err) { pg.disabled = false; pg.textContent = t('preBtn'); toast(msg(err.message)); }
   };
+  document.querySelectorAll('[data-pre-del]').forEach(b => b.onclick = async () => {   // 🗑 ลูกค้าลบเลขที่ใส่ผิดเอง (เฉพาะเลขที่ยังไม่ถึงโกดัง)
+    const n = b.dataset.preDel; if (!confirm(t('preDelQ', n))) return;
+    b.disabled = true;
+    try { const r = await api('predel', { tracking: n }); pre = r.pre || pre.filter(x => x.t !== n); render(); toast(t('preDelDone')); }
+    catch (err) { b.disabled = false; toast(msg(err.message)); }
+  });
   const lg = document.getElementById('lnGo');
   if (lg) lg.onclick = async () => {
     const trk = document.getElementById('lnIn').value.trim(); if (!trk) return;
