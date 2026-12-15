@@ -188,6 +188,7 @@
   .ad-h b{display:block;font-size:14.5px} .ad-h small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:2px}
   .addr-warn{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:9px 11px;border-radius:10px;background:#fdecea;color:#8a2d1f;font-size:13px}
   .notice{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid #f3c9c2;background:#fdf1ef;color:#8a2d1f;font:inherit;font-size:14px;font-weight:600}
+  .ask{border:2px solid #f5b400;background:#fff3c4;color:#5c4400} .ask .addr{padding-left:0;margin:8px 0;color:#3d3200} .ask-b{display:flex;gap:8px;margin-top:10px} .ask-b .btn{margin:0;flex:1}
   .notice span{flex:1} .notice b{font-size:20px;line-height:1}
   .pay{border:1.5px solid #e9b4ab;background:linear-gradient(180deg,#fff6f4,#fdecea)}
   .pay-h{display:flex;align-items:center;gap:10px;color:#8a2d1f}
@@ -333,6 +334,7 @@ const T = {
     fLine1: 'บ้านเลขที่ หมู่ หมู่บ้าน/อาคาร ซอย ถนน', fLine1Ph: 'เช่น 99/1 หมู่ 2 ซ.สุขุมวิท 21 ถ.สุขุมวิท',
     fSub: 'ตำบล / แขวง', fSubPh: 'เช่น คลองเตยเหนือ', fDist: 'อำเภอ / เขต', fDistPh: 'เช่น วัฒนา',
     fProv: 'จังหวัด', fProvPh: 'เช่น กรุงเทพฯ', fZip: 'รหัสไปรษณีย์', fZipPh: 'เช่น 10110',
+    askT: 'กรุณายืนยันข้อมูลของคุณอีกครั้ง', askQ: 'ชื่อรหัสและที่อยู่นี้เป็นของคุณใช่ไหมคะ?', askNo: 'ยังไม่มีที่อยู่ในบัญชีนี้', askYes: 'ใช่ ถูกต้อง', askBad: 'ไม่ถูกต้อง', askOk: 'ขอบคุณค่ะ บันทึกแล้ว', askBadOk: 'รับเรื่องแล้วค่ะ แอดมินจะติดต่อกลับ',
     addrOld: 'กรุณาอัปเดตที่อยู่ให้ครบทุกช่อง เพื่อให้จัดส่งได้ถูกต้อง',
     fShip: 'วิธีจัดส่งในไทย', fNote: 'หมายเหตุถึงแอดมิน (ถ้ามี)', fNotePh: 'เช่น โทรก่อนส่ง / ฝากไว้กับ รปภ. / ส่งหลัง 5 โมงเย็น',
     shipL: 'วิธีจัดส่ง', noteL: 'หมายเหตุ',
@@ -402,6 +404,7 @@ const T = {
     fLine1: 'House no., moo, village/building, soi, road', fLine1Ph: 'e.g. 99/1 Moo 2, Soi Sukhumvit 21, Sukhumvit Rd',
     fSub: 'Sub-district (Tambon / Khwaeng)', fSubPh: 'e.g. Khlong Toei Nuea', fDist: 'District (Amphoe / Khet)', fDistPh: 'e.g. Watthana',
     fProv: 'Province', fProvPh: 'e.g. Bangkok', fZip: 'Postcode', fZipPh: 'e.g. 10110',
+    askT: 'Please confirm your details', askQ: 'Are this customer name and address yours?', askNo: 'No address on this account yet', askYes: 'Yes, correct', askBad: 'Not correct', askOk: 'Thank you. Saved', askBadOk: 'Got it. Our admin will contact you',
     addrOld: 'Please update your address with every field so we can deliver correctly',
     fShip: 'Delivery method in Thailand', fNote: 'Note to admin (optional)', fNotePh: 'e.g. Call before delivery / Leave with security / After 5 pm',
     shipL: 'Delivery', noteL: 'Note',
@@ -950,7 +953,8 @@ function viewLinked() {
 
   let html = `
     ${payCard()}
-    ${address && addrObj ? '' : `<button class="card notice" id="addrFix" data-qa="addrfix">⚠️<span>${t('addrOld')}</span><b>›</b></button>`}
+    ${me && me.ask ? `<div class="card ask" id="askCard"><b>⚠️ ${t('askT')}</b><div class="addr"><b>${esc((me.names || [me.codeName]).join(' · '))}</b>\n${esc(address || t('askNo'))}</div><div>${t('askQ')}</div><div class="ask-b"><button class="btn" data-ask="yes">${t('askYes')}</button><button class="btn light" data-ask="no">${t('askBad')}</button></div></div>` : ''}
+    ${(me && me.ask) || (address && addrObj) ? '' : `<button class="card notice" id="addrFix" data-qa="addrfix">⚠️<span>${t('addrOld')}</span><b>›</b></button>`}
     <div class="card stats">
       <button class="stat ${filter === 'all' ? 'on' : ''}" data-f="all"><b>${parcels.length}</b><span>${t('all')}</span></button>
       <button class="stat due ${filter === 'due' ? 'on' : ''}" data-f="due"><b>${due}</b><span>${t('due')}</span></button>
@@ -1072,6 +1076,11 @@ function render() {
   app.querySelectorAll('[data-qa="wh"]').forEach(x => x.onclick = openWarehouse);
   app.querySelectorAll('[data-qa="addr"]').forEach(x => x.onclick = () => openAddress());
   app.querySelectorAll('[data-qa="addrfix"]').forEach(x => x.onclick = () => openAddress(true));
+  app.querySelectorAll('[data-ask]').forEach(x => x.onclick = async () => {
+    const ans = x.dataset.ask; app.querySelectorAll('[data-ask]').forEach(b => b.disabled = true);
+    try { await api('askans', { ans }); me.ask = false; saveCache(); render(); toast(t(ans === 'yes' ? 'askOk' : 'askBadOk')); }
+    catch (err) { app.querySelectorAll('[data-ask]').forEach(b => b.disabled = false); toast(msg(err.message)); }
+  });
   app.querySelectorAll('[data-qa="ban"]').forEach(x => x.onclick = openProhibited);
   app.querySelectorAll('[data-qa="pol"]').forEach(x => x.onclick = () => openPolicy(true));
   app.querySelectorAll('[data-qa="rates"]').forEach(x => x.onclick = openRates);
