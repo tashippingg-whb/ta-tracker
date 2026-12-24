@@ -266,6 +266,25 @@
   @keyframes fd{from{opacity:0;transform:translateY(6px)}}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--black);color:var(--gold2);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
   .toast.show{opacity:.95}
+  /* ---------- เลือกขนส่งในไทย ---------- */
+  .rpick.car{margin-top:-4px}
+  .sp-t{margin:16px 0 8px;font-size:14px;font-weight:600}
+  .sp-m{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sp-c{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .sp button{position:relative;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:52px;padding:10px 6px;font:inherit;text-align:center;transition:border-color .15s,background .15s}
+  .sp-m button{padding:14px 8px 12px}
+  .sp-m i{display:block;font-style:normal;font-size:26px;line-height:1.2}
+  .sp button b{display:block;font-size:15.5px;line-height:1.3}
+  .sp button small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+  .sp button[aria-pressed="true"]{border-color:var(--gold);background:var(--goldbg)}
+  .sp button[aria-pressed="true"]::after{content:"✓";position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font-size:12px;font-weight:700;line-height:20px}
+  .sp-c button[aria-pressed="true"]::after{top:-9px;right:-5px}
+  .sp button:focus-visible,.rpick:focus-visible{outline:2px solid var(--golddeep);outline-offset:2px}
+  .sp-n{margin:12px 0 0;font-size:13px;color:#6b5420;background:var(--goldbg);border-radius:10px;padding:9px 11px}
+  .ack{margin:0 0 8px!important;font-size:13px!important;line-height:1.5;color:#8a2d1f;text-align:left}
+  .nt{display:flex;flex-wrap:wrap;gap:8px}
+  .nt button{border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:6px 15px;font-size:14px;font-weight:600;color:var(--ink);text-align:left}
+  .nt button[aria-pressed="true"]{border-color:var(--gold);background:var(--goldbg);color:var(--golddeep)}
 </style>
 </head>
 <body>
@@ -346,6 +365,7 @@ const T = {
     abHome: 'บ้าน', abWork: 'ที่ทำงาน', abFamily: 'บ้านพ่อแม่', abEditT: 'แก้ไขที่อยู่', abNewT: 'เพิ่มที่อยู่ใหม่', abLabel: 'ตั้งชื่อที่อยู่นี้', abLabelPh: 'เช่น บ้าน / ที่ทำงาน',
     shT: 'ส่งออกจากโกดังไทยแล้ว', shBoxes: n => ` · ${n} กล่อง`, shTrack: 'ติดตาม ›', shPost: 'ไปรษณีย์ไทย', shKerry: 'Kerry Express', shBox: (i, n) => ` · กล่อง ${i}/${n}`, shSoon: 'เลขติดตามจะขึ้นที่นี่เร็วๆ นี้', shLalaT: 'ส่ง Lalamove แล้ว', shLalaN: 'Lalamove ไม่มีเลขติดตาม · ไรเดอร์จะติดต่อตามเบอร์ในที่อยู่จัดส่ง', shWaitT: 'ถึงโกดังไทยแล้ว · รอจัดส่ง', shWaitN: 'เลขติดตามจะขึ้นที่นี่อัตโนมัติเมื่อส่งออกจากโกดังไทย',
     scT: 'รูปตาชั่ง', scN: n => `${n} รูป`, scView: 'ดูรูป ›', scKg: k => `⚖️ น้ำหนักจริง ${k} kg`, scHint: 'รูปจากโกดังไทย · กดรูปเพื่อดูขนาดเต็ม',
+    spBy: 'ส่งด้วย', spT: 'เลือกขนส่งในไทย', spQ: 'ให้ส่งแบบไหน', spLala: 'ขับส่ง', spLalaS: 'Lalamove', spCar: 'ส่งขนส่ง', spCarS: 'เลือกเจ้าได้เอง', spC: 'เลือกขนส่ง', spNLala: 'ไรเดอร์ขับไปส่งถึงที่อยู่ของคุณ · ชำระค่ารถปลายทาง', spNCar: c => `ส่งทาง ${c} · เลขติดตามจะขึ้นในการ์ดรอบเมื่อส่งออกจากโกดังไทย`, spAck: 'ใช้ขนส่งนี้ทุกรอบจนกว่าจะเปลี่ยน · แจ้งยอดแล้วเปลี่ยนรอบนั้นไม่ได้ · หากเจ้าที่เลือกไม่รับส่งในพื้นที่ ร้านขอส่งทาง ปณ.ไทย แทน', spSave: 'รับทราบและยืนยัน', spOk: c => `ตั้งขนส่งเป็น ${c} แล้ว`, spPost: 'ปณ.ไทย', spBilled: 'แจ้งยอดแล้ว', shFlash: 'Flash Express', ntT: 'แจ้งคนส่ง (ไม่บังคับ)', ntL: ['โทรก่อนส่ง', 'ฝาก รปภ.', 'ฝากคนที่บ้าน'],
     abSendTo: 'รอบนี้ส่งที่', abLocked: 'เริ่มจัดส่งแล้ว เปลี่ยนไม่ได้', abPickT: r => `เลือกที่อยู่ส่ง · ${r}`, abPicked: n => `รอบนี้จะส่งไปที่ ${n}`,
     lnT: 'มีพัสดุชื่ออื่น?', lnSub: 'พิมพ์ชื่อรหัสอื่นของคุณ ระบบจะรวมให้เห็นในหน้านี้ และใช้ที่อยู่เดียวกัน', lnPh: 'เช่น Travis SEA ชื่อของคุณ', lnBtn: 'เพิ่มชื่อนี้เข้าบัญชีของฉัน', lnNames: 'ชื่อในบัญชี', lnOk: n => `✅ เพิ่มชื่อ "${n}" แล้ว`, lnAlready: n => `ชื่อ "${n}" อยู่ในบัญชีของคุณแล้ว`, lnWait: '⏳ กล่องนี้ยังไม่ถึงโกดัง ระบบจะรวมให้เองเมื่อของถึง', lnTaken: '⚠️ ชื่อนี้ผูกกับบัญชีอื่นอยู่ กรุณาติดต่อแอดมิน', lnBad: 'กรุณาพิมพ์ชื่อให้ถูกต้อง',
     preT: 'แจ้งเลขพัสดุที่สั่งแล้ว', preSub: 'วางเลข Tracking จากร้าน (หลายเลขได้) ไม่ต้องส่งให้แอดมิน · ส่งแอดมินแค่ Invoice', prePh: 'วางเลข Tracking ที่นี่ (1 บรรทัดต่อ 1 เลข)', preBtn: 'บันทึกเลขพัสดุ', preWait: '⏳ รอถึงโกดัง', preChk: '🔎 แอดมินกำลังตรวจสอบ', preListT: n => `รอถึงโกดัง ${n} ชิ้น`, preDone: (a, d) => a ? `บันทึก ${a} เลขแล้ว ✓` + (d ? ` (ซ้ำ ${d})` : '') : 'เลขนี้แจ้งไว้แล้ว', preDel: 'ลบเลขนี้', preDelQ: n => `ลบเลข ${n} ออกใช่ไหม? (ใช้เมื่อใส่เลขผิด)`, preDelDone: 'ลบเลขแล้ว ✓',
@@ -371,6 +391,7 @@ const T = {
       NETWORK: 'เชื่อมต่อไม่สำเร็จ กรุณากดลองอีกครั้ง',
       BOOK_FULL: 'บันทึกที่อยู่ได้สูงสุด 3 ที่ กรุณาลบหรือแก้ไขที่อยู่เดิม',
       BOOK_DEF: 'ลบที่อยู่ค่าเริ่มต้นไม่ได้ กรุณาตั้งที่อยู่อื่นเป็นค่าเริ่มต้นก่อน',
+      NO_ADDRESS: 'กรุณากรอกที่อยู่จัดส่งก่อนเลือกขนส่ง',
       ROUND_LOCKED: 'รอบนี้เริ่มจัดส่งแล้ว เปลี่ยนที่อยู่ไม่ได้ กรุณาติดต่อแอดมิน',
       NEED_AGREE: 'กรุณาอ่านและยอมรับข้อกำหนดและเงื่อนไขการให้บริการก่อนผูกบัญชี',
       _: 'เกิดข้อผิดพลาด กรุณาลองใหม่ หรือติดต่อแอดมินทาง LINE'
@@ -416,6 +437,7 @@ const T = {
     abHome: 'Home', abWork: 'Work', abFamily: 'Family', abEditT: 'Edit address', abNewT: 'New address', abLabel: 'Name this address', abLabelPh: 'e.g. Home / Office',
     shT: 'Shipped from our Thailand warehouse', shBoxes: n => ` · ${n} boxes`, shTrack: 'Track ›', shPost: 'Thailand Post', shKerry: 'Kerry Express', shBox: (i, n) => ` · box ${i}/${n}`, shSoon: 'Your tracking number will appear here soon', shLalaT: 'Sent via Lalamove', shLalaN: 'Lalamove has no tracking number · the rider will call the phone number in your address', shWaitT: 'At our Thailand warehouse · preparing to ship', shWaitN: 'Your tracking number will appear here once it ships',
     scT: 'Scale photos', scN: n => `${n} photo${n > 1 ? 's' : ''}`, scView: 'View ›', scKg: k => `⚖️ Actual weight ${k} kg`, scHint: 'Taken at our Thailand warehouse · tap to enlarge',
+    spBy: 'Deliver by', spT: 'Thailand delivery', spQ: 'How should we deliver?', spLala: 'Driver', spLalaS: 'Lalamove', spCar: 'Parcel carrier', spCarS: 'Choose a carrier', spC: 'Choose a carrier', spNLala: 'A driver delivers to your address · delivery fee paid on arrival', spNCar: c => `Ships via ${c} · tracking appears on the round card once it leaves our Thailand warehouse`, spAck: 'Used for every round until you change it · A round can\'t be changed after its bill is sent · If your carrier doesn\'t cover your area, we will ship via Thailand Post', spSave: 'I understand, confirm', spOk: c => `Carrier set to ${c}`, spPost: 'Thailand Post', spBilled: 'Bill sent', shFlash: 'Flash Express', ntT: 'Delivery note (optional)', ntL: ['Call before delivery', 'Leave with security', 'Leave with someone at home'],
     abSendTo: 'Ship this round to', abLocked: 'Already shipping — can\'t change', abPickT: r => `Choose address · ${r}`, abPicked: n => `This round will ship to ${n}`,
     lnT: 'Parcels under another name?', lnSub: 'Type your other customer name — we will show it here and use the same address', lnPh: 'e.g. Travis SEA your name', lnBtn: 'Add this name to my account', lnNames: 'Names on this account', lnOk: n => `✅ Added "${n}"`, lnAlready: n => `"${n}" is already on your account`, lnWait: '⏳ This box has not reached the warehouse yet — we will link it automatically when it arrives', lnTaken: '⚠️ This name is linked to another account — please contact admin', lnBad: 'Please enter a valid name',
     preT: 'Add tracking numbers', preSub: 'Paste the store tracking numbers here (several OK) — no need to send them to admin · just send the invoice', prePh: 'Paste tracking numbers (one per line)', preBtn: 'Save tracking', preWait: '⏳ Not yet at warehouse', preChk: '🔎 Admin checking', preListT: n => `${n} waiting for the warehouse`, preDone: (a, d) => a ? `Saved ${a} number${a > 1 ? 's' : ''} ✓` + (d ? ` (${d} already added)` : '') : 'Already added', preDel: 'Remove this number', preDelQ: n => `Remove ${n}? (use this if you entered it by mistake)`, preDelDone: 'Removed ✓',
@@ -643,10 +665,72 @@ function addrFields(a, pre) {
     ${f('line1', 'fLine1', t('fLine1Ph'), 'autocomplete="address-line1"')}
     <div class="g2">${f('sub', 'fSub', t('fSubPh'))}${f('dist', 'fDist', t('fDistPh'))}</div>
     <div class="g2">${f('prov', 'fProv', t('fProvPh'), 'autocomplete="address-level1"')}${f('zip', 'fZip', t('fZipPh'), 'inputmode="numeric" maxlength="5" autocomplete="postal-code"')}</div>
-    ${DELIVERY.length > 1 ? `<label for="${pre}ship">${t('fShip')}</label>
-    <select id="${pre}ship" data-ak="ship">${DELIVERY.map(o => `<option ${o === (a.ship || DELIVERY[0]) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>` : ''}
-    <label for="${pre}note">${t('fNote')}</label>
-    <textarea id="${pre}note" data-ak="note" class="ad-note" maxlength="200" placeholder="${esc(t('fNotePh'))}">${esc(a.note || '')}</textarea>`;
+    ${noteBtns(a.note)}`;
+}
+// หมายเหตุถึงคนส่ง = ปุ่ม · ข้อความเดิมที่ลูกค้าเคยพิมพ์ไว้ยังอยู่ (เป็นปุ่มที่กดเอาออกได้)
+function noteBtns(note) {
+  const std = t('ntL'); let rest = String(note || '').trim(); const on = [];
+  rest.split(' · ').forEach(x => { if (std.includes(x)) on.push(x); }); rest = rest.split(' · ').filter(x => x && !std.includes(x)).join(' · ');
+  const b = (x, p) => `<button type="button" data-nt="${esc(x)}" aria-pressed="${p}">${esc(x)}</button>`;
+  return `<div class="sp-t">${t('ntT')}</div><div class="nt"><input type="hidden" data-ak="note" value="${esc(note || '')}">${std.map(x => b(x, on.includes(x))).join('')}${rest ? b(rest, true) : ''}</div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-nt]'); if (!b) return;
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  const w = b.closest('.nt'); w.querySelector('input').value = [...w.querySelectorAll('[aria-pressed="true"]')].map(x => x.dataset.nt).join(' · ');
+});
+
+/* ---------- 🚚 เลือกขนส่งในไทย: ขับส่ง (Lalamove) หรือ ส่งขนส่ง (เลือกเจ้า) ----------
+   เลือกครั้งเดียวใช้ทุกรอบจนกว่าจะเปลี่ยน · รอบที่แจ้งยอด/เริ่มส่งแล้ว = ล็อกตามเดิม · หลังบ้านใช้คำว่า EMS = ปณ.ไทย */
+let shipBy = null;                               // { def, rounds: { รอบ: [วิธีส่ง, แจ้งยอดแล้ว] } } · null = หลังบ้านยังไม่ส่งมา → ไม่แสดงปุ่ม
+const CARRIERS = ['KERRY', 'FLASH', 'EMS'];
+const shipName = v => v === 'EMS' ? t('spPost') : v;
+const shipLabel = v => v === 'Lalamove' ? `🛵 ${t('spLala')} (Lalamove)` : CARRIERS.includes(v) ? `📦 ${shipName(v)}` : esc(v);
+function shipPicker(v, last) {
+  const lala = v === 'Lalamove';
+  return `<div class="sp" data-v="${v}" data-last="${lala ? last || 'EMS' : v}">
+    <div class="sp-t">${t('spQ')}</div>
+    <div class="sp-m">
+      <button type="button" data-sm="lala" aria-pressed="${lala}"><i>🛵</i><b>${t('spLala')}</b><small>${t('spLalaS')}</small></button>
+      <button type="button" data-sm="car" aria-pressed="${!lala}"><i>📦</i><b>${t('spCar')}</b><small>${t('spCarS')}</small></button>
+    </div>
+    <div ${lala ? 'hidden' : ''}><div class="sp-t">${t('spC')}</div>
+      <div class="sp-c">${CARRIERS.map(c => `<button type="button" data-sc="${c}" aria-pressed="${c === v}"><b>${shipName(c)}</b></button>`).join('')}</div></div>
+    <p class="sp-n">${lala ? t('spNLala') : t('spNCar', shipName(v))}</p></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sm],[data-sc]'); if (!b) return;
+  const w = b.closest('.sp'), v = b.dataset.sc || (b.dataset.sm === 'lala' ? 'Lalamove' : w.dataset.last);
+  const d = document.createElement('div'); d.innerHTML = shipPicker(v, w.dataset.last);
+  const n = d.firstElementChild; w.replaceWith(n);
+  n.querySelector(b.dataset.sc ? `[data-sc="${v}"]` : `[data-sm="${b.dataset.sm}"]`).focus();
+});
+function shipOf(round) {                         // [วิธีส่ง, ล็อกเพราะแจ้งยอด]
+  const r = shipBy && shipBy.rounds[normRound(round)];
+  if (r && r[1]) return [r[0] || 'EMS', true];
+  if (r && r[0] && r[0] !== 'Lalamove' && !CARRIERS.includes(r[0])) return [r[0], true];   // ขับส่งเอง / Hold
+  return [r && r[0] || (shipBy && shipBy.def) || 'EMS', false];
+}
+function carrierRow(round, items) {
+  if (!shipBy || !book.list.length || items.every(p => isDone(p.status))) return '';
+  const s = ship[normRound(round)], sent = roundLocked(items) || !!(s && s.sent), [v, billed] = shipOf(round), lock = sent || billed;
+  return `<button class="rpick car ${lock ? 'lock' : ''}" data-car ${lock ? 'disabled' : ''}>
+    <span>${lock ? '🔒' : '🚚'} ${t('spBy')}</span><b>${shipLabel(v)}</b>${lock ? (sent || CARRIERS.concat('Lalamove').includes(v) ? `<small>${t(sent ? 'abLocked' : 'spBilled')}</small>` : '') : '<em>▾</em>'}</button>`;
+}
+function openCarrier() {
+  const cur = shipBy.def || 'EMS';
+  const { el, close } = sheet(`<div class="sheet-h"><b>🚚 ${t('spT')}</b><button class="x" data-x aria-label="${t('polClose')}">✕</button></div>
+    <div class="sheet-body" style="white-space:normal;padding-top:2px">${shipPicker(cur)}</div>
+    <div class="sheet-f"><p class="ack">${t('spAck')}</p><button class="btn" data-ok>${t('spSave')}</button></div>`);
+  el.querySelector('[data-x]').onclick = close;
+  el.querySelector('[data-ok]').onclick = async () => {
+    const v = el.querySelector('.sp').dataset.v, prev = shipBy;
+    close();
+    const rounds = {}; Object.keys(prev.rounds).forEach(k => { const r = prev.rounds[k]; rounds[k] = r[1] || (r[0] && r[0] !== 'Lalamove' && !CARRIERS.includes(r[0])) ? r : [v, 0]; });
+    shipBy = { def: v, rounds }; render(); toast(t('spOk', shipName(v)));       // เปลี่ยนบนจอทันที แล้วบันทึกเบื้องหลัง
+    try { const r = await api('shipby', { ship: v }, 2); shipBy = r.shipBy || shipBy; if (me) { me.shipBy = shipBy; saveCache(); } render(); }
+    catch (err) { shipBy = prev; render(); toast(msg(err.message)); }
+  };
 }
 function readAddr(root) { const o = {}; root.querySelectorAll('[data-ak]').forEach(i => { o[i.dataset.ak] = i.value.trim(); }); return o; }
 const addrFilled = o => AK.every(k => o && o[k]); // ship / note ไม่บังคับ
@@ -668,7 +752,7 @@ function bookView() {
     return `<div class="card ab">
       <div class="ab-h"><div class="ico">${I.pin}</div><b>${esc(abName(x))}</b>${def ? `<span class="chip ok">⭐ ${t('abDefault')}</span>` : ''}</div>
       <div class="addr">${esc(x.full)}</div>
-      ${a.ship || a.note ? `<div class="ship">${a.ship ? `${t('shipL')}: <b>${esc(a.ship)}</b>` : ''}${a.note ? `<br>${t('noteL')}: ${esc(a.note)}` : ''}</div>` : ''}
+      ${a.note ? `<div class="ship">${t('noteL')}: ${esc(a.note)}</div>` : ''}
       <div class="ab-act"><button class="link" data-ab-edit="${x.id}">${t('edit')}</button>
         ${def ? '' : `<button class="link" data-ab-def="${x.id}">${t('abMakeDef')}</button><button class="link del" data-ab-del="${x.id}">${t('abDel')}</button>`}</div>
     </div>`;
@@ -730,8 +814,9 @@ function bindAddress() {}
 let scale = {}, ship = {}, fk = [], pre = [];
 function scaleOf(round) { const s = scale[normRound(round)]; return s && s.ids && s.ids.length ? s : null; }
 // 📮 จัดส่งในไทย: เลขแทรกกิ้ง / Lalamove / รอจัดส่ง (ข้อมูลจากฝ่ายจัดส่ง · เลขที่ระบบเดาต้องให้แอดมินยืนยันก่อนถึงขึ้นตรงนี้)
-function shipLink(n) {
+function shipLink(n, flash) {
   const q = String(n).replace(/\s+/g, '').toUpperCase();
+  if (flash && /^TH[0-9A-Z]{8,}$/.test(q)) return { url: 'https://www.flashexpress.co.th/fle/tracking?se=' + q, by: t('shFlash') };
   if (/^[A-Z]{2}\d{9}TH$/.test(q)) return { url: 'https://track.thailandpost.co.th/?trackNumber=' + q, by: t('shPost') };
   if (/^(KEX|KRX|KBUDS|LASW)/.test(q)) return { url: 'https://th.kerryexpress.com/th/track/?track=' + q, by: t('shKerry') };
   return { url: '', by: '' };
@@ -741,7 +826,7 @@ function shipRow(round, items) {
   if (s && s.trk && s.trk.length) {
     const n = s.trk.length;
     return `<div class="dsh ok"><div class="dsh-h">📮<b>${t('shT')}${n > 1 ? t('shBoxes', n) : ''}</b><small>${esc(day)}</small></div>${s.trk.map((x, i) => {
-      const L = shipLink(x);
+      const L = shipLink(x, shipOf(round)[0] === 'FLASH');
       return `<div class="dsh-r"><div class="n"><i>${esc(x)}</i>${L.by || n > 1 ? `<small>${esc(L.by)}${n > 1 ? t('shBox', i + 1, n) : ''}</small>` : ''}</div><button class="copy" data-copy="${esc(x)}" aria-label="copy">${I.copy}</button>${L.url ? `<a href="${L.url}" target="_blank" rel="noopener">${t('shTrack')}</a>` : ''}</div>`;
     }).join('')}</div>`;
   }
@@ -988,7 +1073,7 @@ function viewLinked() {
           ${isUnpaid(g.round) ? `<span class="chip unpaid">${t('payChip')}</span>` : `<span class="chip ${due ? 'wait' : 'ok'}">${due ? t('rDue', due) : t('rAllDone')}</span>`}
           <span class="chev">›</span>
         </button>
-        ${pickRow(g.round, g.items)}${shipRow(g.round, g.items)}${scaleRow(g.round)}
+        ${pickRow(g.round, g.items)}${carrierRow(g.round, g.items)}${shipRow(g.round, g.items)}${scaleRow(g.round)}
         <div class="rbody" ${open ? '' : 'hidden'}>${g.items.map(p => parcelCard(p, !due)).join('')}</div>
       </div>`;
   });
@@ -1029,6 +1114,7 @@ function bindLinked() {
     open ? openRounds.add(h.dataset.round) : openRounds.delete(h.dataset.round);
   });
   app.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => openPick(b.dataset.pick));
+  app.querySelectorAll('[data-car]').forEach(b => b.onclick = openCarrier);
   app.querySelectorAll('[data-scale]').forEach(b => b.onclick = () => openScale(b.dataset.scale));
   app.querySelectorAll('[data-f]').forEach(s => s.onclick = () => { filter = s.dataset.f; render(); });
   const qi = document.getElementById('q');
@@ -1196,7 +1282,7 @@ function applyMe(m) {
       applyLinks();
       document.getElementById('whCode').textContent = WAREHOUSE.code;
     }
-    if (view === 'linked') { parcels = me.parcels; address = me.address || ''; addrObj = me.addr || null; unpaid = me.unpaid || []; book = me.book || { def: '', max: 3, list: [] }; picks = me.picks || {}; scale = me.scale || {}; ship = me.ship || {}; fk = me.fk || []; pre = me.pre || []; }
+    if (view === 'linked') { parcels = me.parcels; address = me.address || ''; addrObj = me.addr || null; unpaid = me.unpaid || []; book = me.book || { def: '', max: 3, list: [] }; picks = me.picks || {}; scale = me.scale || {}; ship = me.ship || {}; shipBy = me.shipBy || null; fk = me.fk || []; pre = me.pre || []; }
 }
 async function load(background) {
   try {
