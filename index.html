@@ -268,6 +268,9 @@
   .toast.show{opacity:.95}
   /* ---------- เลือกขนส่งในไทย ---------- */
   .rpick.car{margin-top:-4px}
+  .ship-c{display:flex;align-items:center;gap:12px;width:100%;border:0;font:inherit;color:inherit;text-align:left;padding:14px 16px}
+  .ship-c span{font-size:24px;line-height:1} .ship-c b{flex:1;min-width:0;font-size:15.5px;line-height:1.35} .ship-c small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+  .ship-c em{font-style:normal;font-weight:600;font-size:14px;color:var(--golddeep);white-space:nowrap}
   .sp-t{margin:16px 0 8px;font-size:14px;font-weight:600}
   .sp-m{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .sp-c{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -365,7 +368,7 @@ const T = {
     abHome: 'บ้าน', abWork: 'ที่ทำงาน', abFamily: 'บ้านพ่อแม่', abEditT: 'แก้ไขที่อยู่', abNewT: 'เพิ่มที่อยู่ใหม่', abLabel: 'ตั้งชื่อที่อยู่นี้', abLabelPh: 'เช่น บ้าน / ที่ทำงาน',
     shT: 'ส่งออกจากโกดังไทยแล้ว', shBoxes: n => ` · ${n} กล่อง`, shTrack: 'ติดตาม ›', shPost: 'ไปรษณีย์ไทย', shKerry: 'Kerry Express', shBox: (i, n) => ` · กล่อง ${i}/${n}`, shSoon: 'เลขติดตามจะขึ้นที่นี่เร็วๆ นี้', shLalaT: 'ส่ง Lalamove แล้ว', shLalaN: 'Lalamove ไม่มีเลขติดตาม · ไรเดอร์จะติดต่อตามเบอร์ในที่อยู่จัดส่ง', shWaitT: 'ถึงโกดังไทยแล้ว · รอจัดส่ง', shWaitN: 'เลขติดตามจะขึ้นที่นี่อัตโนมัติเมื่อส่งออกจากโกดังไทย',
     scT: 'รูปตาชั่ง', scN: n => `${n} รูป`, scView: 'ดูรูป ›', scKg: k => `⚖️ น้ำหนักจริง ${k} kg`, scHint: 'รูปจากโกดังไทย · กดรูปเพื่อดูขนาดเต็ม',
-    spBy: 'ส่งด้วย', spT: 'เลือกขนส่งในไทย', spQ: 'ให้ส่งแบบไหน', spLala: 'ขับส่ง', spLalaS: 'Lalamove', spCar: 'ส่งขนส่ง', spCarS: 'เลือกเจ้าได้เอง', spC: 'เลือกขนส่ง', spNLala: 'ไรเดอร์ขับไปส่งถึงที่อยู่ของคุณ · ชำระค่ารถปลายทาง', spNCar: c => `ส่งทาง ${c} · เลขติดตามจะขึ้นในการ์ดรอบเมื่อส่งออกจากโกดังไทย`, spAck: 'ใช้ขนส่งนี้ทุกรอบจนกว่าจะเปลี่ยน · แจ้งยอดแล้วเปลี่ยนรอบนั้นไม่ได้ · หากเจ้าที่เลือกไม่รับส่งในพื้นที่ ร้านขอส่งทาง ปณ.ไทย แทน', spSave: 'รับทราบและยืนยัน', spOk: c => `ตั้งขนส่งเป็น ${c} แล้ว`, spPost: 'ปณ.ไทย', spBilled: 'แจ้งยอดแล้ว', shFlash: 'Flash Express', ntT: 'แจ้งคนส่ง (ไม่บังคับ)', ntL: ['โทรก่อนส่ง', 'ฝาก รปภ.', 'ฝากคนที่บ้าน'],
+    spBy: 'ส่งด้วย', spMy: 'ขนส่งในไทยของฉัน', spChg: 'เปลี่ยน ›', spT: 'เลือกขนส่งในไทย', spQ: 'ให้ส่งแบบไหน', spLala: 'ขับส่ง', spLalaS: 'Lalamove', spCar: 'ส่งขนส่ง', spCarS: 'เลือกเจ้าได้เอง', spC: 'เลือกขนส่ง', spNLala: 'ไรเดอร์ขับไปส่งถึงที่อยู่ของคุณ · ชำระค่ารถปลายทาง', spNCar: c => `ส่งทาง ${c} · เลขติดตามจะขึ้นในการ์ดรอบเมื่อส่งออกจากโกดังไทย`, spAck: 'ใช้ขนส่งนี้ทุกรอบจนกว่าจะเปลี่ยน · แจ้งยอดแล้วเปลี่ยนรอบนั้นไม่ได้ · หากเจ้าที่เลือกไม่รับส่งในพื้นที่ ร้านขอส่งทาง ปณ.ไทย แทน', spSave: 'รับทราบและยืนยัน', spOk: c => `ตั้งขนส่งเป็น ${c} แล้ว`, spPost: 'ปณ.ไทย', spBilled: 'แจ้งยอดแล้ว', shFlash: 'Flash Express', ntT: 'แจ้งคนส่ง (ไม่บังคับ)', ntL: ['โทรก่อนส่ง', 'ฝาก รปภ.', 'ฝากคนที่บ้าน'],
     abSendTo: 'รอบนี้ส่งที่', abLocked: 'เริ่มจัดส่งแล้ว เปลี่ยนไม่ได้', abPickT: r => `เลือกที่อยู่ส่ง · ${r}`, abPicked: n => `รอบนี้จะส่งไปที่ ${n}`,
     lnT: 'มีพัสดุชื่ออื่น?', lnSub: 'พิมพ์ชื่อรหัสอื่นของคุณ ระบบจะรวมให้เห็นในหน้านี้ และใช้ที่อยู่เดียวกัน', lnPh: 'เช่น Travis SEA ชื่อของคุณ', lnBtn: 'เพิ่มชื่อนี้เข้าบัญชีของฉัน', lnNames: 'ชื่อในบัญชี', lnOk: n => `✅ เพิ่มชื่อ "${n}" แล้ว`, lnAlready: n => `ชื่อ "${n}" อยู่ในบัญชีของคุณแล้ว`, lnWait: '⏳ กล่องนี้ยังไม่ถึงโกดัง ระบบจะรวมให้เองเมื่อของถึง', lnTaken: '⚠️ ชื่อนี้ผูกกับบัญชีอื่นอยู่ กรุณาติดต่อแอดมิน', lnBad: 'กรุณาพิมพ์ชื่อให้ถูกต้อง',
     preT: 'แจ้งเลขพัสดุที่สั่งแล้ว', preSub: 'วางเลข Tracking จากร้าน (หลายเลขได้) ไม่ต้องส่งให้แอดมิน · ส่งแอดมินแค่ Invoice', prePh: 'วางเลข Tracking ที่นี่ (1 บรรทัดต่อ 1 เลข)', preBtn: 'บันทึกเลขพัสดุ', preWait: '⏳ รอถึงโกดัง', preChk: '🔎 แอดมินกำลังตรวจสอบ', preListT: n => `รอถึงโกดัง ${n} ชิ้น`, preDone: (a, d) => a ? `บันทึก ${a} เลขแล้ว ✓` + (d ? ` (ซ้ำ ${d})` : '') : 'เลขนี้แจ้งไว้แล้ว', preDel: 'ลบเลขนี้', preDelQ: n => `ลบเลข ${n} ออกใช่ไหม? (ใช้เมื่อใส่เลขผิด)`, preDelDone: 'ลบเลขแล้ว ✓',
@@ -437,7 +440,7 @@ const T = {
     abHome: 'Home', abWork: 'Work', abFamily: 'Family', abEditT: 'Edit address', abNewT: 'New address', abLabel: 'Name this address', abLabelPh: 'e.g. Home / Office',
     shT: 'Shipped from our Thailand warehouse', shBoxes: n => ` · ${n} boxes`, shTrack: 'Track ›', shPost: 'Thailand Post', shKerry: 'Kerry Express', shBox: (i, n) => ` · box ${i}/${n}`, shSoon: 'Your tracking number will appear here soon', shLalaT: 'Sent via Lalamove', shLalaN: 'Lalamove has no tracking number · the rider will call the phone number in your address', shWaitT: 'At our Thailand warehouse · preparing to ship', shWaitN: 'Your tracking number will appear here once it ships',
     scT: 'Scale photos', scN: n => `${n} photo${n > 1 ? 's' : ''}`, scView: 'View ›', scKg: k => `⚖️ Actual weight ${k} kg`, scHint: 'Taken at our Thailand warehouse · tap to enlarge',
-    spBy: 'Deliver by', spT: 'Thailand delivery', spQ: 'How should we deliver?', spLala: 'Driver', spLalaS: 'Lalamove', spCar: 'Parcel carrier', spCarS: 'Choose a carrier', spC: 'Choose a carrier', spNLala: 'A driver delivers to your address · delivery fee paid on arrival', spNCar: c => `Ships via ${c} · tracking appears on the round card once it leaves our Thailand warehouse`, spAck: 'Used for every round until you change it · A round can\'t be changed after its bill is sent · If your carrier doesn\'t cover your area, we will ship via Thailand Post', spSave: 'I understand, confirm', spOk: c => `Carrier set to ${c}`, spPost: 'Thailand Post', spBilled: 'Bill sent', shFlash: 'Flash Express', ntT: 'Delivery note (optional)', ntL: ['Call before delivery', 'Leave with security', 'Leave with someone at home'],
+    spBy: 'Deliver by', spMy: 'My delivery in Thailand', spChg: 'Change ›', spT: 'Thailand delivery', spQ: 'How should we deliver?', spLala: 'Driver', spLalaS: 'Lalamove', spCar: 'Parcel carrier', spCarS: 'Choose a carrier', spC: 'Choose a carrier', spNLala: 'A driver delivers to your address · delivery fee paid on arrival', spNCar: c => `Ships via ${c} · tracking appears on the round card once it leaves our Thailand warehouse`, spAck: 'Used for every round until you change it · A round can\'t be changed after its bill is sent · If your carrier doesn\'t cover your area, we will ship via Thailand Post', spSave: 'I understand, confirm', spOk: c => `Carrier set to ${c}`, spPost: 'Thailand Post', spBilled: 'Bill sent', shFlash: 'Flash Express', ntT: 'Delivery note (optional)', ntL: ['Call before delivery', 'Leave with security', 'Leave with someone at home'],
     abSendTo: 'Ship this round to', abLocked: 'Already shipping — can\'t change', abPickT: r => `Choose address · ${r}`, abPicked: n => `This round will ship to ${n}`,
     lnT: 'Parcels under another name?', lnSub: 'Type your other customer name — we will show it here and use the same address', lnPh: 'e.g. Travis SEA your name', lnBtn: 'Add this name to my account', lnNames: 'Names on this account', lnOk: n => `✅ Added "${n}"`, lnAlready: n => `"${n}" is already on your account`, lnWait: '⏳ This box has not reached the warehouse yet — we will link it automatically when it arrives', lnTaken: '⚠️ This name is linked to another account — please contact admin', lnBad: 'Please enter a valid name',
     preT: 'Add tracking numbers', preSub: 'Paste the store tracking numbers here (several OK) — no need to send them to admin · just send the invoice', prePh: 'Paste tracking numbers (one per line)', preBtn: 'Save tracking', preWait: '⏳ Not yet at warehouse', preChk: '🔎 Admin checking', preListT: n => `${n} waiting for the warehouse`, preDone: (a, d) => a ? `Saved ${a} number${a > 1 ? 's' : ''} ✓` + (d ? ` (${d} already added)` : '') : 'Already added', preDel: 'Remove this number', preDelQ: n => `Remove ${n}? (use this if you entered it by mistake)`, preDelDone: 'Removed ✓',
@@ -716,6 +719,11 @@ function carrierRow(round, items) {
   const s = ship[normRound(round)], sent = roundLocked(items) || !!(s && s.sent), [v, billed] = shipOf(round), lock = sent || billed;
   return `<button class="rpick car ${lock ? 'lock' : ''}" data-car ${lock ? 'disabled' : ''}>
     <span>${lock ? '🔒' : '🚚'} ${t('spBy')}</span><b>${shipLabel(v)}</b>${lock ? (sent || CARRIERS.concat('Lalamove').includes(v) ? `<small>${t(sent ? 'abLocked' : 'spBilled')}</small>` : '') : '<em>▾</em>'}</button>`;
+}
+// การ์ดบนสุด: ขนส่งประจำ · เห็นตลอดแม้ไม่มีพัสดุค้าง (เลือกไว้ก่อนของเข้าได้)
+function shipCard() {
+  if (!shipBy || !book.list.length) return '';
+  return `<button class="card ship-c" data-car><span>🚚</span><b><small>${t('spMy')}</small>${shipLabel(shipBy.def || 'EMS')}</b><em>${t('spChg')}</em></button>`;
 }
 function openCarrier() {
   const cur = shipBy.def || 'EMS';
@@ -1046,6 +1054,7 @@ function viewLinked() {
       <button class="stat done ${filter === 'done' ? 'on' : ''}" data-f="done"><b>${done}</b><span>${t('done')}</span></button>
     </div>
     ${quickBar(true)}
+    ${shipCard()}
     ${preCard()}
     ${lnCard()}
     ${fkCard()}
